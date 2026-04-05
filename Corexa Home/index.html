@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>Corexa</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Segoe UI;
+    background: radial-gradient(circle at top, rgb(6,7,20), rgb(3,4,13));
+    color: white;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.timer-box {
+    position: absolute;
+    top: 10px;
+    left: 20px;
+    background: rgba(10,10,25,0.6);
+    backdrop-filter: blur(10px);
+    padding: 12px 18px;
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,0.05);
+    box-shadow: 0 0 25px rgba(0,0,0,0.6);
+}
+
+.timer-title {
+    font-size: 12px;
+    opacity: 0.6;
+}
+
+.timer {
+    font-size: 24px;
+    font-family: monospace;
+    letter-spacing: 2px;
+}
+
+.container {
+    position: absolute;
+    top: 90px;
+    left: 20px;
+    right: 20px;
+    bottom: 20px;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 20px;
+}
+
+.panel {
+    background: linear-gradient(145deg, #050614, #0a0b1f);
+    border-radius: 20px;
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+
+    border: 1px solid rgba(255,255,255,0.06);
+    box-shadow: 
+        0 15px 40px rgba(0,0,0,0.9),
+        inset 0 0 10px rgba(255,255,255,0.03);
+
+    transition: 0.25s;
+}
+
+.panel::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at top left, rgba(80,120,255,0.18), transparent);
+    opacity: 0;
+    transition: 0.3s;
+}
+
+.panel:hover::before {
+    opacity: 1;
+}
+
+.panel:hover {
+    background:rgb(33, 34, 43)
+}
+
+.panel h2 {
+    margin: 0 0 14px;
+    font-size: 22px;
+}
+
+.panel p, .panel li {
+    font-size: 16px;
+    opacity: 0.85;
+    margin: 4px 0;
+}
+
+ul {
+    padding-left: 18px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="timer-box">
+    <div class="timer-title">SESION</div>
+    <div class="timer" id="timer">00:00:00</div>
+</div>
+
+<div class="container">
+    <div class="panel">
+        <h2>Informacje</h2>
+        <p><b>Executor:</b> Corexa</p>
+        <p><b>Level:</b> 8</p>
+        <p><b>API:</b> CorexaAPI</p>
+        <p><b>UNC:</b> 98%</p>
+        <p><b>SUNC:</b> Stable</p>
+        <p><b>Executor Name:</b> Corexa X</p>
+        <p><b>Discord:</b> discord.gg/corexa</p>
+    </div>
+
+    <div class="panel">
+        <h2>News</h2>
+        <ul>
+            <li>New inject system</li>
+            <li>UI design</li>
+            <li>Better stability</li>
+        </ul>
+    </div>
+
+    <div class="panel">
+        <h2>Credits</h2>
+        <p>Owner: Blaze</p>
+        <p>UI: Corexa Team</p>
+        <p>Dev: Corexa Engine</p>
+    </div>
+
+    <div class="panel">
+        <h2>Status</h2>
+        <p><b>Version:</b> 0.0.1</p>
+        <p><b>Status:</b> Undetected</p>
+        <p><b>Last Update:</b> Today
+    </div>
+
+</div>
+
+<script>
+function updateClock() {
+    const now = new Date();
+
+    let h = String(now.getHours()).padStart(2, '0');
+    let m = String(now.getMinutes()).padStart(2, '0');
+    let s = String(now.getSeconds()).padStart(2, '0');
+
+    document.getElementById("timer").textContent = `${h}:${m}:${s}`;
+}
+
+updateClock();
+setInterval(updateClock, 1000);
+
+document.addEventListener("contextmenu", function(e) {
+    e.preventDefault();
+});
+</script>
+
+</body>
+</html>
